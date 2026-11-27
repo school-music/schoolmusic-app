@@ -4,10 +4,11 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const checkout = fileURLToPath(new URL('../out/backend-bd101e8/', import.meta.url));
+const checkout = fileURLToPath(new URL('../out/backend-7343d3d/', import.meta.url));
 const override = fileURLToPath(new URL('../docker/mobile.compose.yml', import.meta.url));
-const commit = 'bd101e84afce8ab3117e9886cddc59878c015627';
-const envFile = checkout + '.env';
+const commit = '7343d3dbb0939e313f1cccb67d57754ac72c37cf';
+const previousEnv = fileURLToPath(new URL('../out/backend-bd101e8/.env', import.meta.url));
+const envFile = existsSync(previousEnv) ? previousEnv : checkout + '.env';
 
 function run(command, args, cwd = root, capture = false) {
   const result = spawnSync(command, args, {
