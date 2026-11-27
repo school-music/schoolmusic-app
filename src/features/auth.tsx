@@ -1,10 +1,11 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ApiError, errorText, publicClient } from '@/api/client';
 import * as sdk from '@/api/generated/sdk.gen';
+import { request } from '@/api/options';
 import { useSession } from '@/session';
 import { Action, Copy, Feedback, Field, IconButton, Page } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
@@ -17,6 +18,10 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [email, setEmail] = useState('');
+  const capabilities = useQuery({ queryKey: ['auth-capabilities'],
+    queryFn: ({ signal }) => sdk.authCapabilities(request(publicClient, signal)) });
+  const emailEnabled = capabilities.data?.emailLoginEnabled;
   const [confirmation, setConfirmation] = useState('');
   const [validation, setValidation] = useState('');
   const createdLogin = useRef<string | null>(null);
@@ -25,12 +30,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const mutation = useMutation({
     mutationFn: async ({ name, secret, localName }: { name: string; secret: string; localName: string }) => {
       if (registering && createdLogin.current !== name) {
-        await sdk.register({ client: publicClient, body: { name, password: secret }, throwOnError: true, responseStyle: 'data' });
+        await sdk.register({ ...request(publicClient), body: {
+          name, password: secret, displayName: localName, email: emailEnabled ? email.trim() || undefined : undefined,
+        } });
         createdLogin.current = name;
       }
       try {
         const profile = await sdk.login({ client: publicClient, body: { name, password: secret }, throwOnError: true, responseStyle: 'data' });
-        await signIn(profile, registering ? localName : undefined);
+        await signIn(profile);
       } catch (error) {
         if (registering && createdLogin.current === name) {
           throw new Error('Konto zostało utworzone. Zaloguj się na ekranie logowania.');
@@ -67,12 +74,15 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           <Copy variant="title" accessibilityRole="header">{title}</Copy>
           <Copy tone="muted" style={styles.description}>{registering
             ? 'Nowe konto, bez konieczności logowania się loginem szkolnym'
-            : 'Zaloguj się za pomocą loginu szkolnego lub lokalnego'}</Copy>
+            : emailEnabled ? 'Zaloguj się loginem szkolnym, lokalnym lub zweryfikowanym e-mailem'
+              : 'Zaloguj się za pomocą loginu szkolnego lub lokalnego'}</Copy>
           <View style={styles.fields}>
             {registering ? <Field testID="display-name" placeholder="Nazwa użytkownika" value={displayName}
               onChangeText={setDisplayName} maxLength={60} autoComplete="name" /> : null}
-            <Field testID="auth-login" placeholder="Login" value={login} onChangeText={setLogin}
+            <Field testID="auth-login" placeholder={!registering && emailEnabled ? 'Login lub e-mail' : 'Login'} value={login} onChangeText={setLogin}
               autoCapitalize="none" autoCorrect={false} autoComplete="username" maxLength={100} />
+            {registering && emailEnabled ? <Field placeholder="E-mail (opcjonalnie)" value={email} onChangeText={setEmail}
+              keyboardType="email-address" autoCapitalize="none" autoComplete="email" /> : null}
             <Field testID="auth-password" placeholder="Hasło" value={password} onChangeText={setPassword}
               autoCapitalize="none" secureTextEntry autoComplete={registering ? 'new-password' : 'current-password'}
               onSubmitEditing={registering ? undefined : submit} returnKeyType={registering ? 'next' : 'go'} />
@@ -85,12 +95,12 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
               : <Pressable accessibilityRole="link" style={styles.link} onPress={() => router.push('/recovery')}>
                 <Copy variant="small" tone="muted">Zapomniałeś hasła?</Copy>
               </Pressable>}
-            <Pressable accessibilityRole="link" style={styles.link} onPress={() => {
+            {registering || capabilities.data?.allowLocalRegistration !== false ? <Pressable accessibilityRole="link" style={styles.link} onPress={() => {
               if (registering) router.back();
               else router.push('/register');
             }}>
               <Copy variant="small" style={styles.linkText}>{registering ? 'Zaloguj się' : 'Utwórz konto'}</Copy>
-            </Pressable>
+            </Pressable> : null}
           </View>
           {validation || mutation.error ? <Feedback error text={validation || errorText(mutation.error)} /> : null}
         </View>
@@ -102,19 +112,27 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
 
 export function Recovery() {
   const router = useRouter();
-  const [preview, setPreview] = useState(false);
   const [login, setLogin] = useState('');
-  const [sent, setSent] = useState(false);
+  const [linkError, setLinkError] = useState(false);
+  const capabilities = useQuery({ queryKey: ['auth-capabilities'],
+    queryFn: ({ signal }) => sdk.authCapabilities(request(publicClient, signal)) });
+  const recovery = useMutation({
+    mutationFn: (identifier: string) => sdk.requestPasswordRecovery({ ...request(publicClient), body: { identifier } }),
+  });
+  const schoolUrl = capabilities.data?.schoolIdentityProviderUrl;
   return <Page title="Odzyskaj dostęp" leading={<IconButton name="arrow-left" label="Wstecz" onPress={() => router.back()} />}>
-    <Copy>Skontaktuj się z administratorem szkolnego konta lub radiowęzła, aby odzyskać dostęp.</Copy>
-    {__DEV__ ? <Action label={preview ? 'Zamknij podgląd' : 'Podgląd odzyskiwania'} kind="secondary"
-      onPress={() => { setPreview(!preview); setSent(false); }} /> : null}
-    {preview ? <>
-      <Copy tone="muted" variant="small">Tryb demonstracyjny. Prośba pozostaje na tym ekranie.</Copy>
-      <Field placeholder="Login" value={login} onChangeText={setLogin} autoCapitalize="none" />
-      <Action label="Pokaż potwierdzenie" onPress={() => setSent(true)} disabled={!login.trim()} />
-      {sent ? <Feedback text="Podgląd potwierdzenia prośby o odzyskanie hasła." /> : null}
+    <Copy>Podaj login lub e-mail konta lokalnego. Jeśli konto ma zweryfikowany adres, otrzymasz link do zmiany hasła.</Copy>
+    {capabilities.data?.passwordRecoveryEnabled !== false ? <>
+      <Field placeholder="Login lub e-mail" value={login} onChangeText={setLogin} autoCapitalize="none" />
+      <Action label="Wyślij link" onPress={() => recovery.mutate(login.trim())}
+        disabled={!login.trim() || recovery.isPending} busy={recovery.isPending} />
+      {recovery.data?.message ? <Feedback text={recovery.data.message} /> : null}
+      {recovery.error ? <Feedback error text={errorText(recovery.error)} /> : null}
     </> : null}
+    <Copy tone="muted">{capabilities.data?.schoolRecoveryGuidance || 'W sprawie dostępu do konta szkolnego skontaktuj się z administratorem szkoły.'}</Copy>
+    {schoolUrl?.startsWith('https://') ? <Action label="Otwórz stronę szkoły" kind="secondary"
+      onPress={() => { void Linking.openURL(schoolUrl).then(() => setLinkError(false), () => setLinkError(true)); }} /> : null}
+    {linkError ? <Feedback error text="Nie udało się otworzyć strony szkoły." /> : null}
   </Page>;
 }
 

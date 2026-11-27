@@ -1,4 +1,3 @@
-
 export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
@@ -16,11 +15,233 @@ export type AddSongToGreenlistDto = {
     songId: number | string;
 };
 
+export type AdminIssuedRecoveryDto = {
+    userId: number | string;
+    username: string;
+    resetToken: string;
+    resetUrl: string;
+    expiresAtUtc: string;
+};
+
+export type AdminTrackItemDto = {
+    id: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+    isActive: boolean;
+    createdAt: string;
+    totalPlaysCount: number | string;
+    currentQueueVotesCount: number | string;
+};
+
+export type AdminTracksPagedResponseDto = {
+    total: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    items: Array<AdminTrackItemDto>;
+};
+
+export type AdminTrackStatusResponseDto = {
+    message: string;
+    id: number | string;
+    isActive?: null | boolean;
+};
+
+export type ApproveProposalResponseDto = {
+    message: string;
+    queueItemId: number | string;
+    songTitle: null | string;
+    breakId: number | string;
+};
+
+export type ArchiveBreakResponseDto = {
+    message: string;
+    breakId: number | string;
+    breakNumber: number | string;
+    archivedTracksCount: number | string;
+    totalClearedTracks: number | string;
+    archivedTracks: Array<ArchivedPlayedTrackDto>;
+};
+
+export type ArchivedPlayedTrackDto = {
+    songId: number | string;
+    title: string;
+    artist: string;
+    artistName: string;
+    spotifyId: null | string;
+    source: string;
+    votes: number | string;
+};
+
+export type AttachEmailDto = {
+    email: string;
+};
+
+export type AuthCapabilitiesDto = {
+    allowLocalRegistration: boolean;
+    emailLoginEnabled: boolean;
+    ldapEnabled: boolean;
+    passwordRecoveryEnabled: boolean;
+    schoolIdentityProviderUrl: null | string;
+    schoolRecoveryGuidance: string;
+};
+
+export type AuthMessageResponseDto = {
+    message: string;
+};
+
+export type BannedUserItemDto = {
+    id: number | string;
+    userId: number | string;
+    username: null | string;
+    reason: null | string;
+    bannedAt: string;
+};
+
+export type BannedUsersListResponseDto = {
+    message: string;
+    bannedUsers: Array<BannedUserItemDto>;
+};
+
+export type BlacklistedArtistItemDto = {
+    id: number | string;
+    artistId: number | string;
+    artistName: string;
+    moderatorId: number | string;
+    moderatorLogin: null | string;
+};
+
+export type BlacklistedArtistsPagedResponseDto = {
+    total: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    items: Array<BlacklistedArtistItemDto>;
+};
+
+export type BlacklistedSongItemDto = {
+    id: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    genre: null | string;
+    durationMs: number | string;
+    modId: number | string;
+    moderatorLogin: null | string;
+};
+
+export type BlacklistMutationResponseDto = {
+    message: string;
+    blacklistId: number | string;
+    songId?: null | number | string;
+    artistId?: null | number | string;
+    removedFromGreenlist?: null | boolean;
+};
+
+export type BlacklistPagedResponseDto = {
+    total: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    items: Array<BlacklistedSongItemDto>;
+};
+
+export type BreakMessageResponseDto = {
+    message: string;
+};
+
+export type BreakResponseDto = {
+    id: number | string;
+    breakNumber: number | string;
+    startAt: string;
+    endsAt: string;
+    voteEnds: null | string;
+    isMuted?: boolean;
+    muteReason?: null | string;
+};
+
+export type BreaksScheduleResponseDto = {
+    date: string;
+    isExceptionDay: boolean;
+    isMusicEnabled: boolean;
+    exceptionDescription: null | string;
+    message: string;
+    przerwy: Array<BreakResponseDto>;
+    wyjatkowePrzerwy: Array<ExceptionBreakItemDto>;
+};
+
 export type BreakTemplateDto = {
     id: number | string;
     breakNumber: number | string;
     startsTime: string;
     endsTime: string;
+};
+
+export type CalendarBreakDto = {
+    breakNumber: number | string;
+    startsTime: string;
+    endsTime: string;
+    startAt: string;
+    endsAt: string;
+    isMusicEnabled: boolean;
+    isOverridden: boolean;
+    ruleSource: string;
+    reason: null | string;
+};
+
+export type CalendarDayDto = {
+    date: string;
+    weekday: number | string;
+    dayName: string;
+    dayType: string;
+    statusDescription: string;
+    isSchoolDay: boolean;
+    isMusicEnabled: boolean;
+    hasExceptions: boolean;
+    exceptionDay: null | CalendarExceptionDayDto;
+    bellScheduleTemplate: string;
+    breaks: Array<CalendarBreakDto>;
+    soundEvents: Array<CalendarSpecialEventDto>;
+};
+
+export type CalendarExceptionDayDto = {
+    id: number | string;
+    startDate: string;
+    endDate: string;
+    dayType: string;
+    description: null | string;
+};
+
+export type CalendarScheduleResponseDto = {
+    from: string;
+    to: string;
+    totalDays: number | string;
+    schoolDaysCount: number | string;
+    daysOffCount: number | string;
+    musicActiveDaysCount: number | string;
+    days: Array<CalendarDayDto>;
+};
+
+export type CalendarSpecialEventDto = {
+    id: number | string;
+    title: null | string;
+    fileUrl: string;
+    startsAt: string;
+    eventStatus: string;
+};
+
+export type ChangePasswordDto = {
+    currentPassword: string;
+    newPassword: string;
 };
 
 export type CreateBreakTemplateDto = {
@@ -61,12 +282,308 @@ export type CreateTrackDto = {
     spotifyId?: null | string;
 };
 
+export type CurrentBreakStatusResponseDto = {
+    currentTime: string;
+    isExceptionDay: boolean;
+    isExceptionBreak: boolean;
+    isBreakActive: boolean;
+    isMusicEnabled: boolean;
+    muteReason: null | string;
+    activeBreak: null | BreakResponseDto;
+    nextBreak: null | BreakResponseDto;
+    message: string;
+};
+
+export type DailyActivityDto = {
+    date: string;
+    votesCount: number | string;
+    playsCount: number | string;
+};
+
+export type DashboardStatisticsDto = {
+    generatedAt: string;
+    votes: VoteTotalsDto;
+    genres: Array<GenreStatDto>;
+    dailyActivity: Array<DailyActivityDto>;
+    topSongs: Array<TopSongStatDto>;
+    topArtists: Array<TopArtistStatDto>;
+    isAvailable?: boolean;
+};
+
+export type DefaultSongItemDto = {
+    id: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    durationMs: number | string;
+    cover: null | string;
+    genre: null | string;
+    songUrl: null | string;
+    isActive: boolean;
+    spotifyId?: null | string;
+    source?: string;
+};
+
+export type DeleteSpecialEventResponseDto = {
+    message: string;
+    id: number | string;
+};
+
+export type DenyProposalResponseDto = {
+    message: string;
+    proposalId: string;
+    songTitle: null | string;
+    addedToBlacklist: boolean;
+};
+
+export type EmailVerificationResultDto = {
+    message: string;
+    email: string;
+    emailVerifiedAtUtc: string;
+};
+
+export type ExceptionBreakItemDto = {
+    id: number | string;
+    breakDate: string;
+    breakNumber: number | string;
+    musicEnabled: boolean;
+    description: null | string;
+};
+
+export type ExceptionBreakMutationResponseDto = {
+    message: string;
+    exceptionBreak: ExceptionBreakItemDto;
+};
+
+export type ExceptionBreaksListResponseDto = {
+    message: string;
+    exceptionBreaks: Array<ExceptionBreakItemDto>;
+};
+
+export type ExceptionDayItemDto = {
+    id: number | string;
+    startDate: string;
+    endDate: string;
+    dayType: string;
+    description: null | string;
+};
+
+export type ExceptionDayMutationResponseDto = {
+    message: string;
+    exceptionDay: ExceptionDayItemDto;
+};
+
+export type ExceptionDaysListResponseDto = {
+    message: string;
+    exceptions: Array<ExceptionDayItemDto>;
+};
+
+export type ExternalTrackSearchItemDto = {
+    title: string;
+    artist: string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    externalId: string;
+    spotifyId: null | string;
+    source: string;
+};
+
+export type FavouriteMutationResponseDto = {
+    message: string;
+    songId: number | string;
+};
+
+export type FavouriteTrackItemDto = {
+    id: number | string;
+    songId: number | string;
+    spotifyId: null | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+};
+
+export type FavouriteTracksResponseDto = {
+    message: string;
+    tracks: Array<FavouriteTrackItemDto>;
+};
+
+export type GenresListResponseDto = {
+    total: number | string;
+    genres: Array<string>;
+};
+
+export type GenreStatDto = {
+    genre: string;
+    playsCount: number | string;
+    sharePercent: number | string;
+};
+
+export type GreenlistedSongItemDto = {
+    id: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    genre: null | string;
+    durationMs: number | string;
+    modId: number | string;
+    moderatorLogin: null | string;
+};
+
+export type GreenlistMutationResponseDto = {
+    message: string;
+    greenlistId: number | string;
+    songId: number | string;
+};
+
+export type GreenlistPagedResponseDto = {
+    total: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    items: Array<GreenlistedSongItemDto>;
+};
+
 export type IFormFile = Blob | File;
+
+export type LoginResponseDto = {
+    message: string;
+    jwtSecurityToken: string;
+    role: string;
+    userId: number | string;
+    username: string;
+    isLdap: boolean;
+    displayName?: null | string;
+    email?: null | string;
+    emailVerified?: boolean;
+    authProvider?: string;
+    refreshToken?: null | string;
+    expiresAtUtc?: null | string;
+    refreshTokenExpiresAtUtc?: null | string;
+};
+
+export type LogoutRequestDto = {
+    refreshToken?: null | string;
+};
+
+export type ModerationMessageResponseDto = {
+    message: string;
+};
+
+export type NowPlayingDto = {
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    votesCount: number | string;
+    startedAt: null | string;
+    elapsedSeconds: number | string;
+    remainingSeconds: number | string;
+    isPaused: boolean;
+    spotifyId?: null | string;
+    source?: string;
+    songUrl?: null | string;
+};
+
+export type PasswordRecoveryConfirmDto = {
+    token: string;
+    newPassword: string;
+};
+
+export type PasswordRecoveryRequestDto = {
+    identifier: string;
+};
+
+export type PasswordRecoveryRequestResponseDto = {
+    message: string;
+    schoolIdentityProviderUrl: null | string;
+    schoolGuidance: string;
+};
+
+export type PendingProposalsResponseDto = {
+    message: string;
+    songs: Array<SongProposalDto>;
+    proposals: Array<SongProposalDto>;
+};
+
+export type PlaybackHistoryDto = {
+    historyId: number | string;
+    songId: number | string;
+    title: string;
+    artistName: string;
+    cover: string;
+    playedAt: string;
+    breakId: number | string;
+    breakNumber: null | number | string;
+    votesCount: number | string;
+    spotifyId?: null | string;
+    source?: string;
+    songUrl?: null | string;
+};
+
+export type PlaybackHistoryResponseDto = {
+    total: number | string;
+    history: Array<PlaybackHistoryDto>;
+};
+
+export type PlayerStatusDto = {
+    isPlaying: boolean;
+    isPaused: boolean;
+    volume: number | string;
+    isMuted: boolean;
+    source: string;
+    title: null | string;
+    artist: null | string;
+    currentPositionMs: number | string;
+    totalDurationMs: number | string;
+};
 
 export type PlayFileDto = {
     pathOrUrl: string;
     title: null | string;
     artist: null | string;
+};
+
+export type ProblemDetails = {
+    type?: null | string;
+    title?: null | string;
+    status?: null | number | string;
+    detail?: null | string;
+    instance?: null | string;
+};
+
+export type ProposedSongMetadataDto = {
+    songId: number | string;
+    title: string;
+    artist: string;
+    artistName: string;
+    artistId: number | string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+};
+
+export type ProposeSongApprovedDto = {
+    status: string;
+    message: string;
+    queueItemId: number | string;
+    breakId: number | string;
+    breakNumber: number | string;
+    song: ProposedSongMetadataDto;
+    votesCount: number | string;
 };
 
 export type ProposeSongDto = {
@@ -79,8 +596,156 @@ export type ProposeSongDto = {
     mp3Url?: null | string;
 };
 
+export type ProposeSongPendingDto = {
+    status: string;
+    message: string;
+    proposalId: string;
+    breakId: number | string;
+    breakNumber: number | string;
+    song: ProposedSongMetadataDto;
+};
+
+export type QueueForBreakResponseDto = {
+    breakId: number | string;
+    breakNumber: number | string;
+    breakDate: string;
+    startsAt: string;
+    endsAt: string;
+    cutoffAt: string;
+    timeZone: string;
+    isVotingOpen: boolean;
+    votingStatus: string;
+    votingReasonCode: string;
+    votingReason: string;
+    totalSongs: number | string;
+    userVotedQueueItemIds: Array<number | string>;
+    queue: Array<QueueTrackItemDto>;
+};
+
+export type QueueTrackItemDto = {
+    position: number | string;
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+    status: string;
+    moderationStatus: null | string;
+    votesCount: number | string;
+    hasVoted: boolean;
+    submittedBy: string;
+    orderIndex: number | string;
+};
+
+export type RadioBreakInfoDto = {
+    breakId?: null | number | string;
+    breakNumber?: null | number | string;
+    endsAt?: null | string;
+    secondsRemaining?: null | number | string;
+    nextBreakId?: null | number | string;
+    nextBreakNumber?: null | number | string;
+    startsAt?: null | string;
+    startsInMinutes?: null | number | string;
+    leadingSong?: null | RadioUpcomingLeadTrackDto;
+};
+
+export type RadioCurrentTrackDto = {
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+    votesCount: number | string;
+    submittedBy: string;
+};
+
+export type RadioNowPlayingResponseDto = {
+    isPlaying: boolean;
+    isMuted: boolean;
+    reason: null | string;
+    message: string;
+    currentTrack: null | RadioCurrentTrackDto;
+    breakInfo: null | RadioBreakInfoDto;
+};
+
+export type RadioUpcomingLeadTrackDto = {
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+    votesCount: number | string;
+};
+
+export type RefreshTokenRequestDto = {
+    refreshToken: string;
+};
+
+export type RegisterResponseDto = {
+    id: number | string;
+    username: string;
+    displayName: null | string;
+    email: null | string;
+    emailVerificationRequired: boolean;
+    message: string;
+};
+
+export type RemoveDefaultSongResponseDto = {
+    message: string;
+    id: number | string;
+    songId: number | string;
+};
+
 export type ReorderQueueDto = {
     queueItemIds: Array<number | string>;
+};
+
+export type ReorderQueueResponseDto = {
+    message: string;
+    breakId: number | string;
+    newOrder: Array<number | string>;
+};
+
+export type ResendEmailVerificationDto = {
+    identifier: string;
+};
+
+export type ScheduledBreakPlan = {
+    breakId: number | string;
+    totalBreakDurationSeconds: number | string;
+    scheduledMusicDurationSeconds: number | string;
+    remainingSeconds: number | string;
+    tracks: Array<ScheduledTrackDto>;
+};
+
+export type ScheduledTrackDto = {
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artist: string;
+    cover: string;
+    durationMs: number | string;
+    votesCount: number | string;
+    startOffsetSeconds: number | string;
+    playOrder: number | string;
 };
 
 export type SchoolLoginDto = {
@@ -88,8 +753,155 @@ export type SchoolLoginDto = {
     password?: string;
 };
 
+export type SchoolState = 'Lesson' | 'Break' | 'Holiday' | 'AfterHours';
+
 export type SetVolumeDto = {
     volume: number | string;
+};
+
+export type SkipTrackResponseDto = {
+    success: boolean;
+    playerStatus: PlayerStatusDto;
+};
+
+export type SongProposalDto = {
+    id: string;
+    songId: number | string;
+    spotifyId?: null | string;
+    title?: null | string;
+    artist?: null | string;
+    cover?: null | string;
+    durationMs?: number | string;
+    breakId?: number | string;
+    breakNumber?: null | number | string;
+    userId?: number | string;
+    submittedBy?: null | string;
+    submittedAt?: null | string;
+};
+
+export type SpecialEventDto = {
+    id: number | string;
+    title: null | string;
+    fileUrl: string;
+    startsAt: string;
+    eventStatus: string;
+};
+
+export type SpotifyConnectionStatus = {
+    configured: boolean;
+    connected: boolean;
+    spotifyUserId: null | string;
+    deviceName: string;
+    deviceAvailable: boolean;
+    needsReauthorization: boolean;
+    refreshTokenExpiresAtUtc: null | string;
+    message: null | string;
+};
+
+export type SystemStatusDto = {
+    currentState: SchoolState;
+    serverTime: string;
+    breakEndsAt: null | string;
+    nextBreakStartsAt: null | string;
+    secondsRemaining: number | string;
+    currentBreakNumber: null | number | string;
+    nextBreakNumber: null | number | string;
+    musicEnabled: boolean;
+    muteReason: null | string;
+    message: string;
+    nowPlaying: null | NowPlayingDto;
+    topTracks: Array<TopTrackDto>;
+};
+
+export type TopArtistRankingDto = {
+    position: number | string;
+    artistId: number | string;
+    artistName: string;
+    playsCount: number | string;
+    totalVotes: number | string;
+};
+
+export type TopArtistsRankingResponseDto = {
+    period: string;
+    total: number | string;
+    artists: Array<TopArtistRankingDto>;
+};
+
+export type TopArtistStatDto = {
+    position: number | string;
+    artistId: number | string;
+    artistName: string;
+    playsCount: number | string;
+    totalVotes: number | string;
+};
+
+export type TopSongRankingDto = {
+    position: number | string;
+    songId: number | string;
+    title: string;
+    artistName: string;
+    cover: string;
+    durationMs: number | string;
+    playsCount: number | string;
+    totalVotes: number | string;
+    spotifyId?: null | string;
+    source?: string;
+    songUrl?: null | string;
+};
+
+export type TopSongsRankingResponseDto = {
+    period: string;
+    total: number | string;
+    songs: Array<TopSongRankingDto>;
+};
+
+export type TopSongStatDto = {
+    position: number | string;
+    songId: number | string;
+    title: string;
+    artistName: string;
+    playsCount: number | string;
+    totalVotes: number | string;
+};
+
+export type TopTrackDto = {
+    position: number | string;
+    queueItemId: number | string;
+    songId: number | string;
+    title: string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    votesCount: number | string;
+    spotifyId?: null | string;
+    source?: string;
+    songUrl?: null | string;
+};
+
+export type TrackListItemDto = {
+    id: number | string;
+    title: string;
+    artistId: number | string;
+    artistName: string;
+    cover: null | string;
+    durationMs: number | string;
+    genre: null | string;
+    source: string;
+    songUrl: null | string;
+    spotifyId: null | string;
+    votesCount: number | string;
+    isFavorite: boolean;
+    queueItemId: null | number | string;
+    queueStatus: null | string;
+};
+
+export type TracksPagedResponseDto = {
+    total: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    targetBreakId: null | number | string;
+    items: Array<TrackListItemDto>;
 };
 
 export type UpdateBreakScheduleItemDto = {
@@ -103,6 +915,10 @@ export type UpdateBreakTemplateDto = {
     breakNumber: number | string;
     startsTime: string;
     endsTime: string;
+};
+
+export type UpdateProfileDto = {
+    displayName: null | string;
 };
 
 export type UpdateSpecialEventDto = {
@@ -128,7 +944,23 @@ export type UpdateUserRoleDto = {
     rankId: number | string;
 };
 
+export type UpdateUserRoleResponseDto = {
+    message: string;
+    userId: number | string;
+    userLogin: string;
+    rankId: number | string;
+    rankName: string;
+    tokenVersion: number | string;
+};
+
 export type UpdateWeeklyBreakDto = {
+    musicEnabled: boolean;
+};
+
+export type UpdateWeeklyBreakResponseDto = {
+    message: string;
+    weekday: number | string;
+    breakNumber: number | string;
     musicEnabled: boolean;
 };
 
@@ -136,14 +968,61 @@ export type UpdateWeeklyDayDto = {
     musicEnabled: boolean;
 };
 
+export type UpdateWeeklyDayResponseDto = {
+    message: string;
+    weekday: number | string;
+    musicEnabled: boolean;
+};
+
+export type UserListItemDto = {
+    id: number | string;
+    userLogin: string;
+    rankId: number | string;
+    rankName: string;
+    createdAt: string;
+    passwordChangedAt: null | string;
+    displayName?: null | string;
+    email?: null | string;
+    emailVerified?: boolean;
+    authProvider?: string;
+};
+
 export type UserLoginDto = {
     name?: string;
     password?: string;
 };
 
+export type UserProfileDto = {
+    userId: number | string;
+    username: string;
+    displayName: null | string;
+    email: null | string;
+    emailVerified: boolean;
+    role: string;
+    rankId: number | string;
+    isLdap: boolean;
+    authProvider: string;
+    createdAt: string;
+    passwordChangedAt: null | string;
+};
+
 export type UserRegisterDto = {
     name?: string;
     password?: string;
+    displayName?: null | string;
+    email?: null | string;
+};
+
+export type UsersPagedResponseDto = {
+    totalCount: number | string;
+    page: number | string;
+    pageSize: number | string;
+    totalPages: number | string;
+    users: Array<UserListItemDto>;
+};
+
+export type VerifyEmailDto = {
+    token: string;
 };
 
 export type VoteRequestDto = {
@@ -152,12 +1031,67 @@ export type VoteRequestDto = {
     breakId?: null | number | string;
 };
 
+export type VoteResponseDto = {
+    message: string;
+    queueItemId: number | string;
+    votesCount: number | string;
+    hasVoted: boolean;
+};
+
+export type VoteTotalsDto = {
+    total: number | string;
+    thisWeek: number | string;
+    today: number | string;
+};
+
+export type VotingTargetDto = {
+    eligibleBreakId: null | number | string;
+    breakId: null | number | string;
+    breakNumber: null | number | string;
+    breakDate: null | string;
+    startsAt: null | string;
+    endsAt: null | string;
+    cutoffAt: null | string;
+    timeZone: string;
+    serverTime: string;
+    isOpen: boolean;
+    status: string;
+    reasonCode: string;
+    reason: string;
+    allowVotingOutsideSchedule: boolean;
+};
+
+export type WeeklyBreakDetailDto = {
+    breakNumber: number | string;
+    startsTime: string;
+    endsTime: string;
+    musicEnabled: boolean;
+    isOverridden: boolean;
+};
+
+export type WeeklyDayBreaksResponseDto = {
+    weekday: number | string;
+    dayName: string;
+    dayMusicEnabled: boolean;
+    breaks: Array<WeeklyBreakDetailDto>;
+};
+
+export type WeeklyDayDto = {
+    weekday: number | string;
+    dayName: string;
+    musicEnabled: boolean;
+};
+
 export type MobileLogin = {
     jwtSecurityToken: string;
     userId: number;
     username: string;
     role: string;
     isLdap: boolean;
+    displayName?: string | null;
+    email?: string | null;
+    emailVerified?: boolean;
+    refreshToken?: string | null;
 };
 
 export type MobileTrack = {
@@ -195,10 +1129,11 @@ export type MobileSpotifyTrack = {
 };
 
 export type MobileFavorite = {
-    id: number;
     title: string;
+    artistName: string;
     cover: string | null;
     durationMs: number;
+    id: number;
     spotifyId: string | null;
 };
 
@@ -214,6 +1149,8 @@ export type MobileQueueTrack = {
     hasVoted: boolean;
     orderIndex: number;
     submittedBy: string;
+    spotifyId: string | null;
+    status: string;
 };
 
 export type MobileTopTrack = {
@@ -225,6 +1162,7 @@ export type MobileTopTrack = {
     songId: number;
     queueItemId: number;
     votesCount: number;
+    spotifyId?: string | null;
 };
 
 export type MobileSystemStatus = {
@@ -494,11 +1432,198 @@ export type LoginData = {
     url: '/api/auth/login';
 };
 
+export type LoginErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type LoginError = LoginErrors[keyof LoginErrors];
+
 export type LoginResponses = {
     200: MobileLogin;
 };
 
 export type LoginResponse = LoginResponses[keyof LoginResponses];
+
+export type RefreshSessionData = {
+    body: RefreshTokenRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/refresh';
+};
+
+export type RefreshSessionErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type RefreshSessionError = RefreshSessionErrors[keyof RefreshSessionErrors];
+
+export type RefreshSessionResponses = {
+    200: MobileLogin;
+};
+
+export type RefreshSessionResponse = RefreshSessionResponses[keyof RefreshSessionResponses];
+
+export type LogoutSessionData = {
+    body?: null | LogoutRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/logout';
+};
+
+export type LogoutSessionErrors = {
+    401: ProblemDetails;
+};
+
+export type LogoutSessionError = LogoutSessionErrors[keyof LogoutSessionErrors];
+
+export type LogoutSessionResponses = {
+    204: void;
+};
+
+export type LogoutSessionResponse = LogoutSessionResponses[keyof LogoutSessionResponses];
+
+export type AuthCapabilitiesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/capabilities';
+};
+
+export type AuthCapabilitiesResponses = {
+    200: AuthCapabilitiesDto;
+};
+
+export type AuthCapabilitiesResponse = AuthCapabilitiesResponses[keyof AuthCapabilitiesResponses];
+
+export type AccountProfileData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/me';
+};
+
+export type AccountProfileErrors = {
+    401: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type AccountProfileError = AccountProfileErrors[keyof AccountProfileErrors];
+
+export type AccountProfileResponses = {
+    200: UserProfileDto;
+};
+
+export type AccountProfileResponse = AccountProfileResponses[keyof AccountProfileResponses];
+
+export type UpdateAccountProfileData = {
+    body: UpdateProfileDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/me';
+};
+
+export type UpdateAccountProfileErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type UpdateAccountProfileError = UpdateAccountProfileErrors[keyof UpdateAccountProfileErrors];
+
+export type UpdateAccountProfileResponses = {
+    200: UserProfileDto;
+};
+
+export type UpdateAccountProfileResponse = UpdateAccountProfileResponses[keyof UpdateAccountProfileResponses];
+
+export type AttachEmailData = {
+    body: AttachEmailDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/me/email';
+};
+
+export type AttachEmailErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type AttachEmailError = AttachEmailErrors[keyof AttachEmailErrors];
+
+export type AttachEmailResponses = {
+    202: AuthMessageResponseDto;
+};
+
+export type AttachEmailResponse = AttachEmailResponses[keyof AttachEmailResponses];
+
+export type RequestPasswordRecoveryData = {
+    body: PasswordRecoveryRequestDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/password-recovery/request';
+};
+
+export type RequestPasswordRecoveryErrors = {
+    400: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type RequestPasswordRecoveryError = RequestPasswordRecoveryErrors[keyof RequestPasswordRecoveryErrors];
+
+export type RequestPasswordRecoveryResponses = {
+    202: PasswordRecoveryRequestResponseDto;
+};
+
+export type RequestPasswordRecoveryResponse = RequestPasswordRecoveryResponses[keyof RequestPasswordRecoveryResponses];
+
+export type ConfirmPasswordRecoveryData = {
+    body: PasswordRecoveryConfirmDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/password-recovery/confirm';
+};
+
+export type ConfirmPasswordRecoveryErrors = {
+    400: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type ConfirmPasswordRecoveryError = ConfirmPasswordRecoveryErrors[keyof ConfirmPasswordRecoveryErrors];
+
+export type ConfirmPasswordRecoveryResponses = {
+    200: AuthMessageResponseDto;
+};
+
+export type ConfirmPasswordRecoveryResponse = ConfirmPasswordRecoveryResponses[keyof ConfirmPasswordRecoveryResponses];
+
+export type VerifyEmailData = {
+    body: VerifyEmailDto;
+    path?: never;
+    query?: never;
+    url: '/api/auth/email/verify';
+};
+
+export type VerifyEmailErrors = {
+    400: ProblemDetails;
+    409: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type VerifyEmailError = VerifyEmailErrors[keyof VerifyEmailErrors];
+
+export type VerifyEmailResponses = {
+    200: EmailVerificationResultDto;
+};
+
+export type VerifyEmailResponse = VerifyEmailResponses[keyof VerifyEmailResponses];
 
 export type RegisterData = {
     body: UserRegisterDto;
@@ -506,6 +1631,15 @@ export type RegisterData = {
     query?: never;
     url: '/api/auth/register';
 };
+
+export type RegisterErrors = {
+    400: ProblemDetails;
+    403: ProblemDetails;
+    409: ProblemDetails;
+    429: ProblemDetails;
+};
+
+export type RegisterError = RegisterErrors[keyof RegisterErrors];
 
 export type RegisterResponses = {
     201: {
@@ -524,8 +1658,14 @@ export type DeleteAccountData = {
     url: '/api/auth/delete-acc';
 };
 
+export type DeleteAccountErrors = {
+    401: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DeleteAccountError = DeleteAccountErrors[keyof DeleteAccountErrors];
+
 export type DeleteAccountResponses = {
-    200: unknown;
     204: void;
 };
 
@@ -578,6 +1718,13 @@ export type SpotifySearchData = {
     url: '/api/Tracks/search';
 };
 
+export type SpotifySearchErrors = {
+    400: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type SpotifySearchError = SpotifySearchErrors[keyof SpotifySearchErrors];
+
 export type SpotifySearchResponses = {
     200: Array<MobileSpotifyTrack>;
 };
@@ -595,6 +1742,12 @@ export type TrackData = {
     url: '/api/Tracks/{id}';
 };
 
+export type TrackErrors = {
+    404: ProblemDetails;
+};
+
+export type TrackError = TrackErrors[keyof TrackErrors];
+
 export type TrackResponses = {
     200: MobileTrack;
 };
@@ -607,6 +1760,12 @@ export type FavoritesData = {
     query?: never;
     url: '/api/Tracks/favourites';
 };
+
+export type FavoritesErrors = {
+    401: ProblemDetails;
+};
+
+export type FavoritesError = FavoritesErrors[keyof FavoritesErrors];
 
 export type FavoritesResponses = {
     200: {
@@ -625,6 +1784,14 @@ export type AddFavoriteData = {
     url: '/api/Tracks/{id}/favourites';
 };
 
+export type AddFavoriteErrors = {
+    401: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type AddFavoriteError = AddFavoriteErrors[keyof AddFavoriteErrors];
+
 export type AddFavoriteResponses = {
     200: {
         message?: string;
@@ -641,6 +1808,13 @@ export type RemoveFavoriteData = {
     query?: never;
     url: '/api/Tracks/favourites/{id}';
 };
+
+export type RemoveFavoriteErrors = {
+    401: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RemoveFavoriteError = RemoveFavoriteErrors[keyof RemoveFavoriteErrors];
 
 export type RemoveFavoriteResponses = {
     200: {
@@ -661,6 +1835,12 @@ export type QueueForBreakData = {
     url: '/api/Queue/break/{breakId}';
 };
 
+export type QueueForBreakErrors = {
+    404: ProblemDetails;
+};
+
+export type QueueForBreakError = QueueForBreakErrors[keyof QueueForBreakErrors];
+
 export type QueueForBreakResponses = {
     200: {
         breakId: number;
@@ -672,12 +1852,44 @@ export type QueueForBreakResponses = {
 
 export type QueueForBreakResponse = QueueForBreakResponses[keyof QueueForBreakResponses];
 
+export type VotingTargetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        breakId?: number | string;
+    };
+    url: '/api/Queue/voting-target';
+};
+
+export type VotingTargetErrors = {
+    404: ProblemDetails;
+};
+
+export type VotingTargetError = VotingTargetErrors[keyof VotingTargetErrors];
+
+export type VotingTargetResponses = {
+    200: VotingTargetDto;
+};
+
+export type VotingTargetResponse = VotingTargetResponses[keyof VotingTargetResponses];
+
 export type ProposeData = {
     body: ProposeSongDto;
     path?: never;
     query?: never;
     url: '/api/Queue/propose';
 };
+
+export type ProposeErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type ProposeError = ProposeErrors[keyof ProposeErrors];
 
 export type ProposeResponses = {
     201: {
@@ -699,6 +1911,16 @@ export type VoteData = {
     url: '/api/Queue/vote';
 };
 
+export type VoteErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type VoteError = VoteErrors[keyof VoteErrors];
+
 export type VoteResponses = {
     200: {
         message?: string;
@@ -715,6 +1937,14 @@ export type UndoVoteData = {
     query?: never;
     url: '/api/Queue/vote/{queueItemId}';
 };
+
+export type UndoVoteErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type UndoVoteError = UndoVoteErrors[keyof UndoVoteErrors];
 
 export type UndoVoteResponses = {
     200: {
@@ -733,6 +1963,14 @@ export type ArchiveData = {
     url: '/api/Queue/break/{breakId}/archive';
 };
 
+export type ArchiveErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type ArchiveError = ArchiveErrors[keyof ArchiveErrors];
+
 export type ArchiveResponses = {
     200: {
         message?: string;
@@ -749,6 +1987,16 @@ export type ReorderQueueData = {
     query?: never;
     url: '/api/Queue/break/{breakId}/order';
 };
+
+export type ReorderQueueErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    500: ProblemDetails;
+};
+
+export type ReorderQueueError = ReorderQueueErrors[keyof ReorderQueueErrors];
 
 export type ReorderQueueResponses = {
     200: {
@@ -786,6 +2034,12 @@ export type CalendarData = {
     };
     url: '/api/schedule/calendar';
 };
+
+export type CalendarErrors = {
+    400: ProblemDetails;
+};
+
+export type CalendarError = CalendarErrors[keyof CalendarErrors];
 
 export type CalendarResponses = {
     200: {
@@ -856,6 +2110,13 @@ export type PendingData = {
     url: '/api/Moderation/pending';
 };
 
+export type PendingErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type PendingError = PendingErrors[keyof PendingErrors];
+
 export type PendingResponses = {
     200: {
         proposals: Array<MobileProposal>;
@@ -872,6 +2133,15 @@ export type ApproveData = {
     query?: never;
     url: '/api/Moderation/approve/{proposalId}';
 };
+
+export type ApproveErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type ApproveError = ApproveErrors[keyof ApproveErrors];
 
 export type ApproveResponses = {
     200: {
@@ -892,6 +2162,14 @@ export type DenyData = {
     url: '/api/Moderation/deny/{proposalId}';
 };
 
+export type DenyErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DenyError = DenyErrors[keyof DenyErrors];
+
 export type DenyResponses = {
     200: {
         message?: string;
@@ -906,6 +2184,13 @@ export type BansData = {
     query?: never;
     url: '/api/Moderation/banned';
 };
+
+export type BansErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type BansError = BansErrors[keyof BansErrors];
 
 export type BansResponses = {
     200: {
@@ -924,6 +2209,14 @@ export type BanData = {
     url: '/api/Moderation/ban/{userId}';
 };
 
+export type BanErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type BanError = BanErrors[keyof BanErrors];
+
 export type BanResponses = {
     200: {
         message?: string;
@@ -940,6 +2233,14 @@ export type LiftBanData = {
     query?: never;
     url: '/api/Moderation/unaban/{banId}';
 };
+
+export type LiftBanErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type LiftBanError = LiftBanErrors[keyof LiftBanErrors];
 
 export type LiftBanResponses = {
     200: {
@@ -960,6 +2261,13 @@ export type SongBlacklistData = {
     url: '/api/Moderation/blacklist';
 };
 
+export type SongBlacklistErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type SongBlacklistError = SongBlacklistErrors[keyof SongBlacklistErrors];
+
 export type SongBlacklistResponses = {
     200: {
         items: Array<MobileModeratedSong>;
@@ -979,6 +2287,16 @@ export type BlacklistSongData = {
     url: '/api/Moderation/blacklist';
 };
 
+export type BlacklistSongErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type BlacklistSongError = BlacklistSongErrors[keyof BlacklistSongErrors];
+
 export type BlacklistSongResponses = {
     200: {
         message?: string;
@@ -995,6 +2313,14 @@ export type RemoveBlacklistedSongData = {
     query?: never;
     url: '/api/Moderation/blacklist/{id}';
 };
+
+export type RemoveBlacklistedSongErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RemoveBlacklistedSongError = RemoveBlacklistedSongErrors[keyof RemoveBlacklistedSongErrors];
 
 export type RemoveBlacklistedSongResponses = {
     200: {
@@ -1014,6 +2340,13 @@ export type ArtistBlacklistData = {
     };
     url: '/api/Moderation/blacklist/artists';
 };
+
+export type ArtistBlacklistErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type ArtistBlacklistError = ArtistBlacklistErrors[keyof ArtistBlacklistErrors];
 
 export type ArtistBlacklistResponses = {
     200: {
@@ -1036,6 +2369,14 @@ export type RemoveBlacklistedArtistData = {
     url: '/api/Moderation/blacklist/artist/{artistId}';
 };
 
+export type RemoveBlacklistedArtistErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RemoveBlacklistedArtistError = RemoveBlacklistedArtistErrors[keyof RemoveBlacklistedArtistErrors];
+
 export type RemoveBlacklistedArtistResponses = {
     200: {
         message?: string;
@@ -1052,6 +2393,15 @@ export type BlacklistArtistData = {
     query?: never;
     url: '/api/Moderation/blacklist/artist/{artistId}';
 };
+
+export type BlacklistArtistErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type BlacklistArtistError = BlacklistArtistErrors[keyof BlacklistArtistErrors];
 
 export type BlacklistArtistResponses = {
     200: {
@@ -1072,6 +2422,13 @@ export type GreenlistData = {
     url: '/api/Moderation/greenlist';
 };
 
+export type GreenlistErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type GreenlistError = GreenlistErrors[keyof GreenlistErrors];
+
 export type GreenlistResponses = {
     200: {
         items: Array<MobileModeratedSong>;
@@ -1091,6 +2448,16 @@ export type GreenlistSongData = {
     url: '/api/Moderation/greenlist';
 };
 
+export type GreenlistSongErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type GreenlistSongError = GreenlistSongErrors[keyof GreenlistSongErrors];
+
 export type GreenlistSongResponses = {
     200: {
         message?: string;
@@ -1108,6 +2475,14 @@ export type RemoveGreenlistedSongData = {
     url: '/api/Moderation/greenlist/{songId}';
 };
 
+export type RemoveGreenlistedSongErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RemoveGreenlistedSongError = RemoveGreenlistedSongErrors[keyof RemoveGreenlistedSongErrors];
+
 export type RemoveGreenlistedSongResponses = {
     200: {
         message?: string;
@@ -1123,6 +2498,14 @@ export type PlayerStatusData = {
     url: '/api/player/status';
 };
 
+export type PlayerStatusErrors = {
+    401: ProblemDetails;
+    502: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type PlayerStatusError = PlayerStatusErrors[keyof PlayerStatusErrors];
+
 export type PlayerStatusResponses = {
     200: MobilePlayer;
 };
@@ -1136,6 +2519,14 @@ export type SetVolumeData = {
     url: '/api/player/volume';
 };
 
+export type SetVolumeErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type SetVolumeError = SetVolumeErrors[keyof SetVolumeErrors];
+
 export type SetVolumeResponses = {
     200: MobilePlayer;
 };
@@ -1148,6 +2539,15 @@ export type PausePlayerData = {
     query?: never;
     url: '/api/player/pause';
 };
+
+export type PausePlayerErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type PausePlayerError = PausePlayerErrors[keyof PausePlayerErrors];
 
 export type PausePlayerResponses = {
     200: {
@@ -1164,6 +2564,15 @@ export type ResumePlayerData = {
     url: '/api/player/resume';
 };
 
+export type ResumePlayerErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type ResumePlayerError = ResumePlayerErrors[keyof ResumePlayerErrors];
+
 export type ResumePlayerResponses = {
     200: {
         message?: string;
@@ -1178,6 +2587,13 @@ export type StopPlayerData = {
     query?: never;
     url: '/api/player/stop';
 };
+
+export type StopPlayerErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type StopPlayerError = StopPlayerErrors[keyof StopPlayerErrors];
 
 export type StopPlayerResponses = {
     200: {
@@ -1194,6 +2610,13 @@ export type MutePlayerData = {
     url: '/api/player/mute';
 };
 
+export type MutePlayerErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type MutePlayerError = MutePlayerErrors[keyof MutePlayerErrors];
+
 export type MutePlayerResponses = {
     200: MobilePlayer;
 };
@@ -1206,6 +2629,14 @@ export type SkipTrackData = {
     query?: never;
     url: '/api/player/skip';
 };
+
+export type SkipTrackErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type SkipTrackError = SkipTrackErrors[keyof SkipTrackErrors];
 
 export type SkipTrackResponses = {
     200: {
@@ -1222,6 +2653,15 @@ export type PlayFileData = {
     url: '/api/player/play-file';
 };
 
+export type PlayFileErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type PlayFileError = PlayFileErrors[keyof PlayFileErrors];
+
 export type PlayFileResponses = {
     200: {
         message?: string;
@@ -1232,16 +2672,22 @@ export type PlayFileResponse = PlayFileResponses[keyof PlayFileResponses];
 
 export type UploadAndPlayData = {
     body: {
-        file?: IFormFile;
-    } & {
-        title?: string;
-    } & {
-        artist?: string;
+        File?: IFormFile;
+        Title?: string;
+        Artist?: string;
     };
     path?: never;
     query?: never;
     url: '/api/player/upload-and-play';
 };
+
+export type UploadAndPlayErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type UploadAndPlayError = UploadAndPlayErrors[keyof UploadAndPlayErrors];
 
 export type UploadAndPlayResponses = {
     200: {
@@ -1257,6 +2703,14 @@ export type DashboardData = {
     query?: never;
     url: '/api/statistics/dashboard';
 };
+
+export type DashboardErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
+};
+
+export type DashboardError = DashboardErrors[keyof DashboardErrors];
 
 export type DashboardResponses = {
     200: MobileDashboard;
@@ -1274,6 +2728,13 @@ export type UsersData = {
     };
     url: '/api/users';
 };
+
+export type UsersErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type UsersError = UsersErrors[keyof UsersErrors];
 
 export type UsersResponses = {
     200: {
@@ -1293,6 +2754,15 @@ export type UpdateRoleData = {
     query?: never;
     url: '/api/users/{id}/role';
 };
+
+export type UpdateRoleErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type UpdateRoleError = UpdateRoleErrors[keyof UpdateRoleErrors];
 
 export type UpdateRoleResponses = {
     200: {
@@ -1324,6 +2794,14 @@ export type UpdateWeekdayData = {
     url: '/api/schedule/weekly/{weekday}';
 };
 
+export type UpdateWeekdayErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type UpdateWeekdayError = UpdateWeekdayErrors[keyof UpdateWeekdayErrors];
+
 export type UpdateWeekdayResponses = {
     200: {
         message?: string;
@@ -1340,6 +2818,12 @@ export type WeeklyBreaksData = {
     query?: never;
     url: '/api/schedule/weekly/{weekday}/breaks';
 };
+
+export type WeeklyBreaksErrors = {
+    400: ProblemDetails;
+};
+
+export type WeeklyBreaksError = WeeklyBreaksErrors[keyof WeeklyBreaksErrors];
 
 export type WeeklyBreaksResponses = {
     200: {
@@ -1359,6 +2843,15 @@ export type UpdateWeeklyBreakData = {
     url: '/api/schedule/weekly/{weekday}/breaks/{breakNo}';
 };
 
+export type UpdateWeeklyBreakErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type UpdateWeeklyBreakError = UpdateWeeklyBreakErrors[keyof UpdateWeeklyBreakErrors];
+
 export type UpdateWeeklyBreakResponses = {
     200: {
         message?: string;
@@ -1374,6 +2867,13 @@ export type TemplatesData = {
     url: '/api/breaks/templates';
 };
 
+export type TemplatesErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type TemplatesError = TemplatesErrors[keyof TemplatesErrors];
+
 export type TemplatesResponses = {
     200: Array<MobileTemplate>;
 };
@@ -1386,6 +2886,15 @@ export type CreateTemplateData = {
     query?: never;
     url: '/api/breaks/templates';
 };
+
+export type CreateTemplateErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type CreateTemplateError = CreateTemplateErrors[keyof CreateTemplateErrors];
 
 export type CreateTemplateResponses = {
     201: MobileTemplate;
@@ -1402,8 +2911,16 @@ export type DeleteTemplateData = {
     url: '/api/breaks/templates/{id}';
 };
 
+export type DeleteTemplateErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type DeleteTemplateError = DeleteTemplateErrors[keyof DeleteTemplateErrors];
+
 export type DeleteTemplateResponses = {
-    200: unknown;
     204: void;
 };
 
@@ -1417,6 +2934,16 @@ export type UpdateTemplateData = {
     query?: never;
     url: '/api/breaks/templates/{id}';
 };
+
+export type UpdateTemplateErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type UpdateTemplateError = UpdateTemplateErrors[keyof UpdateTemplateErrors];
 
 export type UpdateTemplateResponses = {
     200: {
@@ -1433,6 +2960,14 @@ export type UpdateBaseBreaksData = {
     url: '/api/breaks/update-break';
 };
 
+export type UpdateBaseBreaksErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type UpdateBaseBreaksError = UpdateBaseBreaksErrors[keyof UpdateBaseBreaksErrors];
+
 export type UpdateBaseBreaksResponses = {
     200: {
         message?: string;
@@ -1448,6 +2983,12 @@ export type ExceptionDaysData = {
     url: '/api/breaks/exceptions';
 };
 
+export type ExceptionDaysErrors = {
+    401: ProblemDetails;
+};
+
+export type ExceptionDaysError = ExceptionDaysErrors[keyof ExceptionDaysErrors];
+
 export type ExceptionDaysResponses = {
     200: {
         exceptions: Array<MobileExceptionDay>;
@@ -1462,6 +3003,14 @@ export type CreateExceptionDayData = {
     query?: never;
     url: '/api/breaks/exceptions';
 };
+
+export type CreateExceptionDayErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type CreateExceptionDayError = CreateExceptionDayErrors[keyof CreateExceptionDayErrors];
 
 export type CreateExceptionDayResponses = {
     200: {
@@ -1480,6 +3029,14 @@ export type DeleteExceptionDayData = {
     url: '/api/breaks/exceptions/{id}';
 };
 
+export type DeleteExceptionDayErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DeleteExceptionDayError = DeleteExceptionDayErrors[keyof DeleteExceptionDayErrors];
+
 export type DeleteExceptionDayResponses = {
     200: {
         message?: string;
@@ -1495,6 +3052,12 @@ export type ExceptionBreaksData = {
     url: '/api/breaks/exception-breaks';
 };
 
+export type ExceptionBreaksErrors = {
+    401: ProblemDetails;
+};
+
+export type ExceptionBreaksError = ExceptionBreaksErrors[keyof ExceptionBreaksErrors];
+
 export type ExceptionBreaksResponses = {
     200: {
         exceptionBreaks: Array<MobileExceptionBreak>;
@@ -1509,6 +3072,13 @@ export type CreateExceptionBreakData = {
     query?: never;
     url: '/api/breaks/exception-breaks';
 };
+
+export type CreateExceptionBreakErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type CreateExceptionBreakError = CreateExceptionBreakErrors[keyof CreateExceptionBreakErrors];
 
 export type CreateExceptionBreakResponses = {
     200: {
@@ -1527,6 +3097,14 @@ export type DeleteExceptionBreakData = {
     url: '/api/breaks/exception-breaks/{id}';
 };
 
+export type DeleteExceptionBreakErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DeleteExceptionBreakError = DeleteExceptionBreakErrors[keyof DeleteExceptionBreakErrors];
+
 export type DeleteExceptionBreakResponses = {
     200: {
         message?: string;
@@ -1544,6 +3122,13 @@ export type EventsData = {
     url: '/api/admin/special-events';
 };
 
+export type EventsErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type EventsError = EventsErrors[keyof EventsErrors];
+
 export type EventsResponses = {
     200: Array<MobileEvent>;
 };
@@ -1556,6 +3141,14 @@ export type CreateEventData = {
     query?: never;
     url: '/api/admin/special-events';
 };
+
+export type CreateEventErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type CreateEventError = CreateEventErrors[keyof CreateEventErrors];
 
 export type CreateEventResponses = {
     201: MobileEvent;
@@ -1571,6 +3164,14 @@ export type DeleteEventData = {
     query?: never;
     url: '/api/admin/special-events/{id}';
 };
+
+export type DeleteEventErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DeleteEventError = DeleteEventErrors[keyof DeleteEventErrors];
 
 export type DeleteEventResponses = {
     200: {
@@ -1589,6 +3190,15 @@ export type UpdateEventData = {
     url: '/api/admin/special-events/{id}';
 };
 
+export type UpdateEventErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type UpdateEventError = UpdateEventErrors[keyof UpdateEventErrors];
+
 export type UpdateEventResponses = {
     200: MobileEvent;
 };
@@ -1602,6 +3212,13 @@ export type FallbackTracksData = {
     url: '/api/admin/default-songs';
 };
 
+export type FallbackTracksErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type FallbackTracksError = FallbackTracksErrors[keyof FallbackTracksErrors];
+
 export type FallbackTracksResponses = {
     200: Array<MobileFallbackTrack>;
 };
@@ -1614,6 +3231,16 @@ export type AddFallbackTrackData = {
     query?: never;
     url: '/api/admin/default-songs';
 };
+
+export type AddFallbackTrackErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type AddFallbackTrackError = AddFallbackTrackErrors[keyof AddFallbackTrackErrors];
 
 export type AddFallbackTrackResponses = {
     201: MobileFallbackTrack;
@@ -1629,6 +3256,14 @@ export type RemoveFallbackTrackData = {
     query?: never;
     url: '/api/admin/default-songs/{id}';
 };
+
+export type RemoveFallbackTrackErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RemoveFallbackTrackError = RemoveFallbackTrackErrors[keyof RemoveFallbackTrackErrors];
 
 export type RemoveFallbackTrackResponses = {
     200: {
@@ -1653,6 +3288,13 @@ export type AdminTracksData = {
     url: '/api/admin/tracks';
 };
 
+export type AdminTracksErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type AdminTracksError = AdminTracksErrors[keyof AdminTracksErrors];
+
 export type AdminTracksResponses = {
     200: {
         items: Array<MobileAdminTrack>;
@@ -1672,6 +3314,15 @@ export type CreateTrackData = {
     url: '/api/admin/tracks';
 };
 
+export type CreateTrackErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type CreateTrackError = CreateTrackErrors[keyof CreateTrackErrors];
+
 export type CreateTrackResponses = {
     201: MobileAdminTrack;
 };
@@ -1688,6 +3339,14 @@ export type DeleteTrackData = {
     };
     url: '/api/admin/tracks/{id}';
 };
+
+export type DeleteTrackErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type DeleteTrackError = DeleteTrackErrors[keyof DeleteTrackErrors];
 
 export type DeleteTrackResponses = {
     200: {
@@ -1706,6 +3365,14 @@ export type AdminTrackData = {
     url: '/api/admin/tracks/{id}';
 };
 
+export type AdminTrackErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type AdminTrackError = AdminTrackErrors[keyof AdminTrackErrors];
+
 export type AdminTrackResponses = {
     200: MobileAdminTrack;
 };
@@ -1720,6 +3387,16 @@ export type UpdateTrackData = {
     query?: never;
     url: '/api/admin/tracks/{id}';
 };
+
+export type UpdateTrackErrors = {
+    400: ProblemDetails;
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+    409: ProblemDetails;
+};
+
+export type UpdateTrackError = UpdateTrackErrors[keyof UpdateTrackErrors];
 
 export type UpdateTrackResponses = {
     200: MobileAdminTrack;
@@ -1736,6 +3413,14 @@ export type RestoreTrackData = {
     url: '/api/admin/tracks/{id}/restore';
 };
 
+export type RestoreTrackErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    404: ProblemDetails;
+};
+
+export type RestoreTrackError = RestoreTrackErrors[keyof RestoreTrackErrors];
+
 export type RestoreTrackResponses = {
     200: {
         message?: string;
@@ -1751,6 +3436,13 @@ export type SpotifyStatusData = {
     url: '/api/spotify-playback/status';
 };
 
+export type SpotifyStatusErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+};
+
+export type SpotifyStatusError = SpotifyStatusErrors[keyof SpotifyStatusErrors];
+
 export type SpotifyStatusResponses = {
     200: MobileSpotifyStatus;
 };
@@ -1764,6 +3456,10 @@ export type SpotifyConnectData = {
     url: '/api/spotify-playback/connect';
 };
 
-export type SpotifyConnectResponses = {
-    200: unknown;
+export type SpotifyConnectErrors = {
+    401: ProblemDetails;
+    403: ProblemDetails;
+    503: ProblemDetails;
 };
+
+export type SpotifyConnectError = SpotifyConnectErrors[keyof SpotifyConnectErrors];

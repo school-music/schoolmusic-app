@@ -7,7 +7,7 @@ import { systemStatusOptions } from '@/api/generated/@tanstack/react-query.gen';
 import * as sdk from '@/api/generated/sdk.gen';
 import { request } from '@/api/options';
 import { useApiQuery } from '@/api/query';
-import { schoolDate, selectVotingBreak } from '@/domain';
+import { schoolDate } from '@/domain';
 import { useSession } from '@/session';
 
 export function useForeground() {
@@ -31,27 +31,26 @@ export function useStatus(connected = false) {
 
 export function useVotingTarget(status: ReturnType<typeof useStatus>) {
   const date = status.data?.serverTime.slice(0, 10) || schoolDate();
-  const schedule = useApiQuery(['schedule', date], (client, signal) => sdk.calendar({
-    ...request(client, signal), query: { from: date, to: date },
-  }), { staleTime: 30_000 });
+  const voting = useApiQuery(['voting-target'], (client, signal) => sdk.votingTarget(request(client, signal)),
+    { refetchInterval: 12_000, staleTime: 5_000 });
   const breaks = useApiQuery(['breaks', date], (client, signal) => sdk.breaks({
     ...request(client, signal), query: { date },
-  }), { staleTime: 30_000 });
-  const day = schedule.data?.days.find((item) => item.date === date);
-  const allowed = day?.isSchoolDay
-    ? day.breaks.filter((item) => item.isMusicEnabled).map((item) => item.breakNumber)
-    : [];
-  const timestamp = status.data?.serverTime;
-  const target = timestamp ? selectVotingBreak(breaks.data?.przerwy ?? [], allowed, timestamp) : undefined;
+  }), { enabled: status.data?.currentState === 'Break', staleTime: 30_000 });
+  const candidate = voting.data;
+  const id = Number(candidate?.eligibleBreakId);
+  const target = candidate?.isOpen && Number.isSafeInteger(id) && id > 0
+    ? { id, breakNumber: candidate.breakNumber, startAt: candidate.startsAt }
+    : undefined;
   const activeBreak = status.data?.currentState === 'Break'
     ? breaks.data?.przerwy.find((entry) => entry.breakNumber === status.data?.currentBreakNumber)
     : undefined;
   return {
     target,
     activeBreak,
-    loading: status.isPending || schedule.isPending || breaks.isPending,
-    error: status.error ?? schedule.error ?? breaks.error,
-    retry: () => { void Promise.all([status.refetch(), schedule.refetch(), breaks.refetch()]); },
+    reason: candidate?.reason,
+    loading: voting.isPending,
+    error: voting.data ? null : voting.error,
+    retry: () => { void voting.refetch(); },
   };
 }
 
@@ -62,6 +61,7 @@ export function useRadioConnection(breakId: number | undefined, active: boolean)
   useEffect(() => {
     if (!apiUrl || !active) return;
     let disposed = false;
+    let starting = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
     const hub = new HubConnectionBuilder().withUrl(apiUrl + '/hubs/queue').withAutomaticReconnect().build();
     const refreshStatus = () => { void cache.invalidateQueries({ queryKey: statusKey }); };
@@ -73,6 +73,7 @@ export function useRadioConnection(breakId: number | undefined, active: boolean)
       refreshStatus();
       void cache.invalidateQueries({ queryKey: ['schedule'] });
       void cache.invalidateQueries({ queryKey: ['breaks'] });
+      void cache.invalidateQueries({ queryKey: ['voting-target'] });
     };
     const subscribe = async () => {
       await hub.invoke('JoinKiosk');
@@ -86,12 +87,16 @@ export function useRadioConnection(breakId: number | undefined, active: boolean)
     };
     async function start() {
       if (disposed) return;
+      starting = true;
       try {
         await hub.start();
-        if (!disposed) await subscribe();
+        if (disposed) await hub.stop();
+        else await subscribe();
       } catch {
         await hub.stop().catch(() => undefined);
         retryStart();
+      } finally {
+        starting = false;
       }
     }
 
@@ -109,7 +114,7 @@ export function useRadioConnection(breakId: number | undefined, active: boolean)
       disposed = true;
       setConnected(false);
       if (retry) clearTimeout(retry);
-      void hub.stop().catch(() => undefined);
+      if (!starting) void hub.stop().catch(() => undefined);
     };
   }, [active, breakId, cache]);
 

@@ -1,5 +1,10 @@
 services:
+  db:
+    container_name: !reset null
+  redis:
+    container_name: !reset null
   api:
+    container_name: !reset null
     ports: !override
       - "${API_BIND:-127.0.0.1}:${API_PORT:-8080}:8080"
     environment:

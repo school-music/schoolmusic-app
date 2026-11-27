@@ -13,7 +13,7 @@ import { useTheme } from '@/ui/theme';
 import { ReactionBurst } from '@/ui/reaction-burst';
 import { useDebounce } from '@/ui/use-debounce';
 import { statusKey, useForeground, useRadioConnection, useStatus, useVotingTarget } from './radio-data';
-import { FavoriteButton, SpotifyButton, TrackRow, useFavorites, useTrack } from './tracks';
+import { FavoriteButton, SpotifyButton, TrackRow, useFavorites } from './tracks';
 
 type Candidate =
   | { key: string; source: 'catalog'; track: MobileTrack }
@@ -82,18 +82,16 @@ function VoteButton({ item, onPress, busy, closed, celebrate }: {
 }
 
 function VotingRow({ item, breakId }: { item: MobileQueueTrack; breakId: number }) {
-  const track = useTrack(item.songId);
   const vote = useApiMutation(async (client, selected: boolean) => {
     if (selected) return sdk.undoVote({ ...request(client), path: { queueItemId: item.queueItemId } });
     return sdk.vote({ ...request(client), body: { queueItemId: item.queueItemId } });
-  }, [['queue', breakId], statusKey, ['track', item.songId], ['catalog']]);
-  const status = track.data?.queueStatus;
+  }, [['queue', breakId], ['voting-target'], statusKey, ['track', item.songId], ['catalog']]);
   return <View style={ui.gap}>
     <TrackRow {...item} artist={item.artistName} timeUnderArtist actions={<>
-      <VoteButton item={item} busy={vote.isPending} closed={Boolean(status && status !== 'queued')}
+      <VoteButton item={item} busy={vote.isPending} closed={item.status !== 'queued'}
         celebrate={vote.isSuccess && vote.variables === false}
         onPress={() => { if (!vote.isPending) vote.mutate(item.hasVoted); }} />
-      <SpotifyButton spotifyId={track.data?.spotifyId} title={item.title} />
+      <SpotifyButton spotifyId={item.spotifyId} title={item.title} />
     </>} />
     {vote.error ? <Feedback error text={errorText(vote.error)} /> : null}
   </View>;
@@ -108,7 +106,7 @@ export function Voting() {
   const active = useForeground();
   const focused = useIsFocused();
   const status = useStatus();
-  const { target, activeBreak, loading, error, retry } = useVotingTarget(status);
+  const { target, activeBreak, reason, loading, error, retry } = useVotingTarget(status);
   const breakId = target?.id;
   const connected = useRadioConnection(breakId, active && focused);
   const favorites = useFavorites();
@@ -185,7 +183,7 @@ export function Voting() {
       </View>
       {loading ? <View style={styles.list}><Placeholder count={2} /></View>
         : error ? <Failure message={errorText(error)} retry={retry} />
-        : !breakId ? <Empty title="Głosowanie zamknięte" detail="Harmonogram znajdziesz w Opcjach → Informacje." icon="poll" />
+        : !breakId ? <Empty title="Głosowanie zamknięte" detail={reason || 'Harmonogram znajdziesz w Opcjach → Informacje.'} icon="poll" />
         : queue.isPending ? <View style={styles.list}><Placeholder count={2} /></View>
         : queue.error && !queue.data ? <Failure message={errorText(queue.error)} retry={() => { void queue.refetch(); }} />
         : <Fade style={ui.fill}>

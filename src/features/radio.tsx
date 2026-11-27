@@ -9,7 +9,7 @@ import { progress, timeLabel } from '@/domain';
 import { Action, Artwork, Copy, Empty, Fade, Failure, Icon, PageHeading, Placeholder, Screen } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { useForeground, useRadioConnection, useStatus } from './radio-data';
-import { FavoriteButton, SpotifyButton, TrackRow, useFavorites, useTrack } from './tracks';
+import { FavoriteButton, SpotifyButton, TrackRow, useFavorites } from './tracks';
 
 type CurrentTrack = NonNullable<MobileSystemStatus['nowPlaying']>;
 const trackTitleEntrance = FadeInDown.duration(230).withInitialValues({ transform: [{ translateY: 9 }] });
@@ -97,10 +97,9 @@ function PlaybackBar({ track, updatedAt, active }: { track: CurrentTrack; update
 }
 
 function QueueRow({ item, maxVotes, isFavorite }: { item: MobileTopTrack; maxVotes: number; isFavorite: boolean }) {
-  const info = useTrack(item.songId);
   return <TrackRow {...item} artist={item.artistName} bar={maxVotes ? item.votesCount / maxVotes : 0}
     actions={<>
-      <SpotifyButton title={item.title} spotifyId={info.data?.spotifyId} />
+      <SpotifyButton title={item.title} spotifyId={item.spotifyId} />
       <FavoriteButton id={item.songId} title={item.title} selected={isFavorite} />
     </>} />;
 }
