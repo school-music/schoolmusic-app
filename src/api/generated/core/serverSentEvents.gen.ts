@@ -1,4 +1,3 @@
-
 import type { Config } from './types.gen';
 
 export type ServerSentEventsOptions<TData = unknown> = Omit<RequestInit, 'method'> &

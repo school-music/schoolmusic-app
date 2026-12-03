@@ -33,7 +33,7 @@ function serverMessage(error: unknown) {
     try { value = JSON.parse(value); } catch { return undefined; }
   }
   if (!value || typeof value !== 'object') return undefined;
-  for (const key of ['message', 'Message', 'detail', 'title']) {
+  for (const key of ['detail', 'message', 'Message', 'title']) {
     const field = (value as Record<string, unknown>)[key];
     if (typeof field === 'string' && field.trim()) return field;
   }

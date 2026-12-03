@@ -9,7 +9,7 @@
     "android": "expo run:android",
     "backend": "node scripts/backend.mjs",
     "api:pull": "node scripts/openapi.mjs --pull",
-    "api:generate": "node scripts/openapi.mjs && openapi-ts",
+    "api:generate": "node scripts/openapi.mjs && openapi-ts && node scripts/strip-generated-comments.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts --max-warnings 0",
     "test": "node --import tsx --test tests/*.test.ts"

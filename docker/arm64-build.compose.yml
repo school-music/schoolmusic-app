@@ -1,4 +1,0 @@
-services:
-  api:
-    build:
-      dockerfile: ../../docker/Dockerfile

@@ -1,4 +1,3 @@
-
 import type { Auth } from '../core/auth.gen';
 import type {
   ServerSentEventsOptions,

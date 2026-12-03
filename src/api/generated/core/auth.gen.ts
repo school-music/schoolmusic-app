@@ -1,4 +1,3 @@
-
 export type AuthToken = string | undefined;
 
 export interface Auth {

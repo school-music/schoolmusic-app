@@ -230,7 +230,7 @@ export function Player() {
     {audio ? <Action label="Wyślij i odtwórz" disabled={task.isPending} onPress={() =>
       confirm('Odtworzyć plik na radiowęźle?', audio.name, () => task.mutate((client) => sdk.uploadAndPlay({
         ...request(client), fetch: expoFetch as typeof fetch,
-        body: { file: new File(audio.uri), title: title.trim() || undefined, artist: artist.trim() || undefined },
+        body: { File: new File(audio.uri), Title: title.trim() || undefined, Artist: artist.trim() || undefined },
       })), 'Odtwórz')} /> : null}
   </>;
 }

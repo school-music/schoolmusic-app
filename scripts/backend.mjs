@@ -4,10 +4,11 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const checkout = fileURLToPath(new URL('../out/backend/', import.meta.url));
+const checkout = fileURLToPath(new URL('../out/backend-7343d3d/', import.meta.url));
 const override = fileURLToPath(new URL('../docker/mobile.compose.yml', import.meta.url));
-const commit = 'fdbef8756396a368b839f08e669c3055e5fc3377';
-const envFile = checkout + '.env';
+const commit = '7343d3dbb0939e313f1cccb67d57754ac72c37cf';
+const previousEnv = fileURLToPath(new URL('../out/backend-bd101e8/.env', import.meta.url));
+const envFile = existsSync(previousEnv) ? previousEnv : checkout + '.env';
 
 function run(command, args, cwd = root, capture = false) {
   const result = spawnSync(command, args, {
@@ -30,7 +31,7 @@ if (spawnSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: checkout }).statu
   run('git', ['checkout', '--detach', commit], checkout);
 }
 if (run('git', ['rev-parse', 'HEAD'], checkout, true) !== commit) {
-  throw new Error('out/backend is not checked out at the pinned SchoolMusic commit');
+  throw new Error('The backend checkout is not at the pinned SchoolMusic commit');
 }
 if (!existsSync(envFile)) {
   const secretKeys = ['DB_ROOT_PASSWORD', 'DB_PASSWORD', 'REDIS_PASSWORD', 'JWT_KEY'];
@@ -38,6 +39,9 @@ if (!existsSync(envFile)) {
   writeFileSync(envFile, config.concat('DB_USER=schoolmusic', '').join('\n'), { flag: 'wx', mode: 0o600 });
 }
 
-const args = process.argv.slice(2);
-run('docker', ['compose', '--project-name', 'schoolmusic-mobile', '--env-file', envFile,
-  '-f', checkout + 'docker-compose.yml', '-f', override, ...(args.length ? args : ['up', '-d', '--wait', '--wait-timeout', '120'])], checkout);
+const qa = process.argv.includes('--qa');
+const args = process.argv.slice(2).filter((arg) => arg !== '--qa');
+const qaOverride = fileURLToPath(new URL('../docker/qa.compose.yml', import.meta.url));
+run('docker', ['compose', '--project-name', qa ? 'schoolmusic-mobile-qa-v2' : 'schoolmusic-mobile-v2',
+  '--env-file', envFile, '-f', checkout + 'docker-compose.yml', '-f', override,
+  ...(qa ? ['-f', qaOverride] : []), ...(args.length ? args : ['up', '-d', '--wait', '--wait-timeout', '120'])], checkout);

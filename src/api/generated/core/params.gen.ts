@@ -1,4 +1,3 @@
-
 type Slot = 'body' | 'headers' | 'path' | 'query';
 
 export type Field =

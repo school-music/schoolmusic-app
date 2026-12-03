@@ -7,7 +7,7 @@ import { errorText } from '@/api/client';
 import type { MobileFavorite } from '@/api/generated';
 import { Action, Copy, Empty, Failure, Fade, Icon, IconButton, PageHeading, Placeholder, Row, Screen, ui } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
-import { FavoriteButton, SpotifyButton, TrackRow, useFavorites, useTrack } from './tracks';
+import { FavoriteButton, SpotifyButton, TrackRow, useFavorites } from './tracks';
 
 const sorts = [
   { id: 'asc', title: 'Tytuł A–Z' },
@@ -19,8 +19,7 @@ const collator = new Intl.Collator('pl');
 const favoriteLayout = LinearTransition.duration(200);
 
 function FavoriteRow({ item }: { item: MobileFavorite }) {
-  const track = useTrack(item.id);
-  return <TrackRow {...item} artist={track.data?.artistName} actions={<>
+  return <TrackRow {...item} artist={item.artistName} actions={<>
     <SpotifyButton title={item.title} spotifyId={item.spotifyId} />
     <FavoriteButton id={item.id} title={item.title} selected />
   </>} />;

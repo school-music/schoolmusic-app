@@ -14,11 +14,6 @@ export function useFavorites() {
   return useApiQuery(['favorites'], (client, signal) => sdk.favorites(request(client, signal)));
 }
 
-export function useTrack(id: number) {
-  return useApiQuery(['track', id], (client, signal) => sdk.track({ ...request(client, signal), path: { id } }),
-    { enabled: id > 0, staleTime: 60_000 });
-}
-
 export function FavoriteButton({ id, title, selected }: { id: number; title: string; selected: boolean }) {
   const { colors } = useTheme();
   const toggle = useApiMutation((client, wasSelected: boolean) => {

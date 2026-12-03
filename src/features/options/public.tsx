@@ -7,7 +7,7 @@ import { request } from '@/api/options';
 import { useApiMutation, useApiQuery } from '@/api/query';
 import { calendarMonth, roleNames, schoolDate, timeLabel } from '@/domain';
 import { useSession } from '@/session';
-import { Action, Copy, Empty, Failure, Fade, Feedback, Icon, IconButton, Placeholder, Row, confirm, ui } from '@/ui/components';
+import { Action, Copy, Empty, Failure, Fade, Feedback, Field, Icon, IconButton, Placeholder, Row, confirm, ui } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { TrackRow } from '../tracks';
 import { type Section, sections } from './catalog';
@@ -21,6 +21,16 @@ export function SectionLink({ section }: { section: Section }) {
 export function Account() {
   const { session, signOut } = useSession();
   const [localError, setError] = useState('');
+  const [displayName, setDisplayName] = useState<string>();
+  const [email, setEmail] = useState<string>();
+  const account = useApiQuery(['account'], (client, signal) => sdk.accountProfile(request(client, signal)));
+  const capabilities = useApiQuery(['auth-capabilities'], (client, signal) => sdk.authCapabilities(request(client, signal)));
+  const update = useApiMutation((client, name: string) => sdk.updateAccountProfile({
+    ...request(client), body: { displayName: name || null },
+  }), [['account']]);
+  const attach = useApiMutation((client, address: string) => sdk.attachEmail({
+    ...request(client), body: { email: address },
+  }), [['account']]);
   const remove = useApiMutation((client) => sdk.deleteAccount(request(client)), []);
 
   function logout() {
@@ -28,10 +38,30 @@ export function Account() {
   }
 
   if (!session) return null;
+  const profile = account.data;
   return <>
-    <Row title={session.displayName || session.username} detail={roleNames[session.role] ?? 'Użytkownik'} icon="account-circle-outline" />
+    <Row title={(profile ? profile.displayName : session.displayName) || session.username}
+      detail={roleNames[session.role] ?? 'Użytkownik'} icon="account-circle-outline" />
     <Row title="Login" detail={session.username} />
     <Row title="Typ konta" detail={session.isLdap ? 'Konto szkolne' : 'Konto lokalne'} />
+    {profile ? <>
+      <Field placeholder="Nazwa wyświetlana" value={displayName ?? profile.displayName ?? ''}
+        maxLength={80} onChangeText={setDisplayName} />
+      <Action label="Zapisz nazwę" kind="secondary" busy={update.isPending}
+        disabled={update.isPending || displayName === undefined || displayName.trim() === (profile.displayName ?? '')}
+        onPress={() => update.mutate(displayName?.trim() ?? '')} />
+      {update.error ? <Feedback error text={errorText(update.error)} /> : null}
+      {capabilities.data?.emailLoginEnabled && !profile.isLdap ? <>
+        <Row title="E-mail" detail={profile.email ? profile.email + (profile.emailVerified ? ' · Zweryfikowany' : ' · Oczekuje na weryfikację') : 'Brak adresu'} />
+        <Field placeholder="Adres e-mail" value={email ?? profile.email ?? ''} onChangeText={setEmail}
+          keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
+        <Action label="Wyślij link weryfikacyjny" kind="secondary" busy={attach.isPending}
+          disabled={attach.isPending || !(email ?? profile.email)?.trim()}
+          onPress={() => attach.mutate((email ?? profile.email ?? '').trim())} />
+        {attach.data?.message ? <Feedback text={attach.data.message} /> : null}
+        {attach.error ? <Feedback error text={errorText(attach.error)} /> : null}
+      </> : null}
+    </> : null}
     <Action label="Wyloguj się" kind="secondary" icon="logout" onPress={logout} />
     <Action label="Usuń konto" kind="danger" busy={remove.isPending}
       onPress={() => confirm('Usunąć konto SchoolMusic?', 'Usunięcie konta może trwale usunąć jego dane z radiowęzła.',
