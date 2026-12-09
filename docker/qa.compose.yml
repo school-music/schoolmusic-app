@@ -1,7 +1,0 @@
-services:
-  api:
-    ports: !override
-      - "127.0.0.1:8082:8080"
-    environment:
-      Scheduler__Enabled: "false"
-      Voting__AllowVotingOutsideSchedule: "true"
