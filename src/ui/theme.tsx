@@ -8,7 +8,7 @@ const dark = {
   raised: '#24282B',
   line: '#27292B',
   text: '#F2F4F6',
-  secondary: '#CBCD D4'.replace(' ', ''),
+  secondary: '#CBCDD4',
   muted: '#A4A4A8',
   detail: '#9AA4B1',
   accent: '#50CFAC',
